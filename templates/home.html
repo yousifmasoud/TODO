@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - TODO App{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Welcome to TODO App</h1>
+    <p class="lead">Organize your tasks efficiently</p>
+    <hr class="my-4">
+    <p>Manage your todos, set due dates, and track your progress.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'todo_list' %}" role="button">View My TODOs</a>
+</div>
+{% endblock %}

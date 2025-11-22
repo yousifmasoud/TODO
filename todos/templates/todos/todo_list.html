@@ -1,0 +1,58 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}TODO List{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My TODOs</h1>
+    <a href="{% url 'todo_create' %}" class="btn btn-primary">+ New TODO</a>
+</div>
+
+{% if todos %}
+<div class="row">
+    {% for todo in todos %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="card-title {% if todo.resolved %}resolved{% endif %}">
+                        {{ todo.title }}
+                    </h5>
+                    <form method="post" action="{% url 'todo_toggle_resolved' todo.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <input type="checkbox" class="form-check-input" 
+                               {% if todo.resolved %}checked{% endif %}
+                               onchange="this.form.submit()">
+                    </form>
+                </div>
+                
+                {% if todo.description %}
+                <p class="card-text {% if todo.resolved %}resolved{% endif %}">{{ todo.description }}</p>
+                {% endif %}
+                
+                {% if todo.due_date %}
+                <p class="card-text">
+                    <small class="{% if not todo.resolved and todo.due_date < now %}overdue{% endif %}">
+                        📅 Due: {{ todo.due_date|date:"M d, Y g:i A" }}
+                    </small>
+                </p>
+                {% endif %}
+                
+                <div class="mt-2">
+                    <a href="{% url 'todo_edit' todo.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    {% if todo.resolved %}
+                    <span class="badge bg-success">Resolved</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No TODOs yet. <a href="{% url 'todo_create' %}">Create your first one!</a>
+</div>
+{% endif %}
+{% endblock %}
